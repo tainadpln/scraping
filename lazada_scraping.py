@@ -8,9 +8,10 @@ from bs4 import BeautifulSoup
 import time
 import csv
 import os
+import re
 
 # Đường dẫn cần thu thập bình luận
-url = 'https://www.lazada.vn/products/pdp-i3229551793-s15511230153.html?pvid=d5b3ab1c-82c4-4297-b8f6-d0b4ce6c18e4&search=jfy&scm=1007.17519.492200.0&priceCompare=skuId%3A15511230153%3Bsource%3Atpp-recommend-plugin-32104%3Bsn%3Ad5b3ab1c-82c4-4297-b8f6-d0b4ce6c18e4%3BoriginPrice%3A340104%3BdisplayPrice%3A340104%3BsinglePromotionId%3A900000091545151%3BsingleToolCode%3ApromPrice%3BvoucherPricePlugin%3A0%3Btimestamp%3A1776410500676&spm=a2o4n.homepage.just4u.d_3229551793'
+url = 'https://www.lazada.vn/products/pdp-i353400855-s578436243.html?scm=1007.17760.398138.0&pvid=44d7f69b-a0ad-4ec7-a4b9-ed2f2d61fc40&search=flashsale&spm=a2o4n.homepage.FlashSale.d_353400855'
 
 # Khởi tạo trình duyệt ảo
 edge_options = Options()
@@ -34,7 +35,13 @@ def extract_page_reviews(html_content):
         review_date = time_tag.get_text(strip=True) if time_tag else "N/A"
 
         helpful_tag = block.find("span", class_="item-content-like-content-text")
-        helpfulness = helpful_tag.get_text(strip=True) if helpful_tag else "N/A"
+        # helpfulness = helpful_tag.get_text(strip=True) if helpful_tag else "N/A"
+        if helpful_tag:
+            raw_text = helpful_tag.get_text(strip=True)
+            match = re.search(r'\d+', raw_text)
+            helpfulness = match.group() if match else "0"
+        else:
+            helpfulness = "0"
 
         comment_div = block.find("div", class_="item-content-main-content-reviews-item")
         comment_text = comment_div.get_text(strip=True) if comment_div else ""
