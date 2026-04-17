@@ -47,16 +47,24 @@ def extract_page_reviews(html_content):
         else:
             helpfulness = "0"
 
+        # Đánh giá
+        star_count = 0
+        star_container = block.find("div", class_="i-rate")
+        if star_container:
+            yellow_starts = star_container.find_all("path", style=lambda x: x and "rgb(255, 200, 60)" in x)
+            star_count = len(yellow_starts)
+
         # Bình luận :D
         comment_div = block.find("div", class_="item-content-main-content-reviews-item")
         comment_text = comment_div.get_text(strip=True) if comment_div else ""
 
         if comment_text or reviewer_name != "N/A":
             page_data.append({
-                "User": reviewer_name,
-                "Date": review_date,
-                "Helpfulness": helpfulness,
-                "Comment": comment_text
+                "review/profileName": reviewer_name,
+                "review/time": review_date,
+                "review/helpfulness": helpfulness,
+                "review/score": star_count,
+                "review/text": comment_text
             })
 
     return page_data
@@ -80,7 +88,7 @@ try:
     time.sleep(3)
 
     # Tiến hành thu thập dữ liệu của từng trang (quan trọng nhất!)
-    for page in range(3):
+    for page in range(1):
         print(f"Đang thu thập trang {page + 1}")
 
         # Khi sang trang mới thì trình duyệt sư tự động "vuốt" trang lên trên. Hàm dưới này ngăn chặn điều đó
@@ -108,7 +116,7 @@ try:
 finally:
     # Lưu tất cả các thu thập được vào bình luận vào một file csv
     with open("lazada_final.csv", "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["User", "Date", "Helpfulness", "Comment"])
+        writer = csv.DictWriter(f, fieldnames=["review/profileName", "review/time", "review/helpfulness", "review/score", "review/text"])
         writer.writeheader()
         writer.writerows(all_reviews)
 
