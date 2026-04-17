@@ -28,12 +28,16 @@ def extract_page_reviews(html_content):
     review_blocks = soup.find_all("div", class_="item")
 
     for block in review_blocks:
+
+        # Tên người bình luận
         reviewer_tag = block.find("span", class_="reviewer")
         reviewer_name = reviewer_tag.get_text(strip=True) if reviewer_tag else "N/A"
 
+        # Thời gian bình luận
         time_tag = block.find("span", class_="time")
         review_date = time_tag.get_text(strip=True) if time_tag else "N/A"
 
+        # Số lượng người thấy bài bình luận hữu dụng
         helpful_tag = block.find("span", class_="item-content-like-content-text")
         # helpfulness = helpful_tag.get_text(strip=True) if helpful_tag else "N/A"
         if helpful_tag:
@@ -43,6 +47,7 @@ def extract_page_reviews(html_content):
         else:
             helpfulness = "0"
 
+        # Bình luận :D
         comment_div = block.find("div", class_="item-content-main-content-reviews-item")
         comment_text = comment_div.get_text(strip=True) if comment_div else ""
 
