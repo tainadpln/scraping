@@ -33,6 +33,9 @@ def extract_page_reviews(html_content):
         time_tag = block.find("span", class_="time")
         review_date = time_tag.get_text(strip=True) if time_tag else "N/A"
 
+        helpful_tag = block.find("span", class_="item-content-like-content-text")
+        helpfulness = helpful_tag.get_text(strip=True) if helpful_tag else "N/A"
+
         comment_div = block.find("div", class_="item-content-main-content-reviews-item")
         comment_text = comment_div.get_text(strip=True) if comment_div else ""
 
@@ -40,6 +43,7 @@ def extract_page_reviews(html_content):
             page_data.append({
                 "User": reviewer_name,
                 "Date": review_date,
+                "Helpfulness": helpfulness,
                 "Comment": comment_text
             })
 
@@ -64,7 +68,7 @@ try:
     time.sleep(3)
 
     # Tiến hành thu thập dữ liệu của từng trang (quan trọng nhất!)
-    for page in range(10):
+    for page in range(3):
         print(f"Đang thu thập trang {page + 1}")
 
         # Khi sang trang mới thì trình duyệt sư tự động "vuốt" trang lên trên. Hàm dưới này ngăn chặn điều đó
@@ -92,11 +96,11 @@ try:
 finally:
     # Lưu tất cả các thu thập được vào bình luận vào một file csv
     with open("lazada_final.csv", "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["User", "Date", "Comment"])
+        writer = csv.DictWriter(f, fieldnames=["User", "Date", "Helpfulness", "Comment"])
         writer.writeheader()
         writer.writerows(all_reviews)
 
     print(f"Đã lưu tổng cộng {len(all_reviews)} bình luận.")
-    
+
     # Tắt trình duyệt, tránh trường hợp tốn RAM :P
     driver.quit()
