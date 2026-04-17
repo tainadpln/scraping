@@ -11,7 +11,7 @@ import os
 import re
 
 # Đường dẫn cần thu thập bình luận
-url = 'https://www.lazada.vn/products/pdp-i353400855-s578436243.html?scm=1007.17760.398138.0&pvid=44d7f69b-a0ad-4ec7-a4b9-ed2f2d61fc40&search=flashsale&spm=a2o4n.homepage.FlashSale.d_353400855'
+url = 'https://www.lazada.vn/products/pdp-i2658538107-s12991293291.html?c=&channelLpJumpArgs=&clickTrackInfo=query%253ASkincare%253Bnid%253A2658538107%253Bsrc%253ALazadaMainSrp%253Brn%253Aab79e102239e9fd323522c575a885a79%253Bregion%253Avn%253Bsku%253A2658538107_VNAMZ%253Bprice%253A134227%253Bclient%253Adesktop%253Bsupplier_id%253A200682656048%253Bsession_id%253A%253Bbiz_source%253Aall_channel%253Bslot%253A0%253Butlog_bucket_id%253A470687%253Basc_category_id%253A2283%253Bitem_id%253A2658538107%253Bsku_id%253A12991293291%253Bshop_id%253A4747665%253BtemplateInfo%253A155386_D_E_G%2523-1_A3_C%2523&freeshipping=1&fs_ab=2&fuse_fs=&lang=en&location=Vietnam&price=134227&priceCompare=skuId%3A12991293291%3Bsource%3Alazada-search-voucher%3Bsn%3Aab79e102239e9fd323522c575a885a79%3BoriginPrice%3A134227%3BdisplayPrice%3A134227%3BsinglePromotionId%3A900000609072668%3BsingleToolCode%3AmillionSubsidy%3BvoucherPricePlugin%3A0%3Btimestamp%3A1776435954996&ratingscore=4.940639269406392&request_id=ab79e102239e9fd323522c575a885a79&review=438&sale=2242&search=1&source=search&spm=a2o4n.searchlist.list.0&stock=1'
 
 # Khởi tạo trình duyệt ảo
 edge_options = Options()
